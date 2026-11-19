@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+/* ============ Design tokens — GCF Tech ============ */
+@theme {
+  --color-ink: #05070b;          /* preto profundo */
+  --color-ink-2: #0a0e16;
+  --color-graphite: #171d2a;     /* grafite */
+  --color-graphite-2: #222a3b;
+  --color-silver: #c7ccd5;       /* prata */
+  --color-snow: #f5f7fa;         /* branco */
+  --color-electric: #087bfa;     /* azul elétrico */
+  --color-electric-soft: #4ea3ff;
+  --color-muted: #8b93a3;
+
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-sora), var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-flow: flow 2.4s linear infinite;
+  --animate-pulse-soft: pulse-soft 3s ease-in-out infinite;
+
+  @keyframes flow {
+    to { stroke-dashoffset: -24; }
+  }
+  @keyframes pulse-soft {
+    0%, 100% { opacity: 0.55; }
+    50% { opacity: 1; }
+  }
+}
+
+/* ============ Base ============ */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-ink);
+    color: var(--color-silver);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    color: var(--color-snow);
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  ::selection { background: rgb(8 123 250 / 0.35); color: var(--color-snow); }
+  :focus-visible {
+    outline: 2px solid var(--color-electric);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+/* ============ Utilitários de marca ============ */
+@utility container-site {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (width >= 48rem) { padding-inline: 2rem; }
+}
+
+/* Superfície com profundidade: grafite translúcido + borda sutil iluminada no topo */
+@utility surface {
+  position: relative;
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.035), rgb(255 255 255 / 0) 40%),
+    rgb(23 29 42 / 0.55);
+  border: 1px solid rgb(199 204 213 / 0.09);
+  box-shadow:
+    inset 0 1px 0 0 rgb(255 255 255 / 0.05),
+    0 20px 50px -30px rgb(0 0 0 / 0.8);
+}
+
+/* Grade técnica de fundo */
+@utility bg-grid {
+  background-image:
+    linear-gradient(rgb(199 204 213 / 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(199 204 213 / 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Texto metálico — remete ao acabamento prata do logotipo */
+@utility text-metal {
+  background: linear-gradient(180deg, #ffffff 0%, #dfe3ea 45%, #9aa2b1 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility text-electric-gradient {
+  background: linear-gradient(90deg, #4ea3ff 0%, #087bfa 60%, #3b8dff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Linha de destaque inspirada nos traços azuis do logotipo */
+@utility accent-rule {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-electric), transparent);
+}
+
+/* ============ Reveal on scroll ============ */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.8s var(--ease-out-expo), transform 0.8s var(--ease-out-expo);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+/* Sem JS, o conteúdo continua visível */
+.no-js .reveal { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
