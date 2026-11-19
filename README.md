@@ -21,6 +21,7 @@ npm run build && npm start   # produção
 | `NEXT_PUBLIC_INSTAGRAM_URL` | URL completa do perfil |
 | `RESEND_API_KEY`, `CONTACT_FROM_EMAIL`, `CONTACT_TO_EMAIL` | Envio do formulário por e-mail via [Resend](https://resend.com) |
 | `CONTACT_WEBHOOK_URL`, `CONTACT_WEBHOOK_TOKEN` | Alternativa: envia o pedido em JSON para n8n, Make, Zapier, CRM etc. |
+| `NEXT_PUBLIC_UMAMI_SRC`, `NEXT_PUBLIC_UMAMI_WEBSITE_ID` | Estatísticas de visitas (Umami em stats.gcftech.cloud). Registra visitas e os eventos `clique-whatsapp`, `clique-instagram`, `clique-email` e `orcamento-enviado` |
 
 Contatos não preenchidos **não aparecem** no site. Sem WhatsApp, "Fale com um especialista" leva ao formulário.
 As variáveis `NEXT_PUBLIC_*` são aplicadas no build — refaça o build após alterá-las.

@@ -5,6 +5,7 @@ import { ArrowRight, CheckCircle2, AlertCircle, Loader2, ChevronDown } from "luc
 import { serviceOptions, normalizeLead, validateLead, LIMITS, type LeadErrors, type LeadInput } from "@/lib/lead";
 import { buttonClasses } from "@/components/ui/Button";
 import { WhatsAppIcon } from "@/components/icons/BrandIcons";
+import { trackEvent } from "@/components/Analytics";
 
 type Status =
   | { kind: "idle" }
@@ -68,6 +69,7 @@ export function ContactForm({ whatsappBase, email }: Props) {
 
       if (res.ok && data.ok) {
         setStatus({ kind: "success" });
+        trackEvent("orcamento-enviado", { servico: lead.service || "nao-informado" });
         setValues(empty);
         setTouched({});
         return;

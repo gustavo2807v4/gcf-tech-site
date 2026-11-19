@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Sora, Manrope } from "next/font/google";
 import { siteConfig } from "@/config/site";
+import { Analytics } from "@/components/Analytics";
 import "./globals.css";
 
 const sora = Sora({ subsets: ["latin"], variable: "--font-sora", display: "swap", weight: ["400", "500", "600", "700"] });
@@ -53,7 +54,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Habilita animações de entrada apenas quando há JavaScript */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.replace('no-js','js')" }} />
       </head>
-      <body className="min-h-dvh bg-ink">{children}</body>
+      <body className="min-h-dvh bg-ink">
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }
