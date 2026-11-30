@@ -1,4 +1,4 @@
-import { ArrowDown, Mail } from "lucide-react";
+import { ArrowDown, Bot, Mail } from "lucide-react";
 import { siteConfig, whatsappLink } from "@/config/site";
 import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
@@ -48,6 +48,16 @@ export function Contact() {
               </ButtonLink>
             )}
           </div>
+
+          {wa && (
+            <p className="mt-5 flex items-start gap-3 rounded-2xl border border-electric/20 bg-electric/[0.06] p-4 text-sm leading-relaxed text-silver">
+              <Bot className="mt-0.5 size-5 shrink-0 text-electric-soft" aria-hidden />
+              <span>
+                No WhatsApp, quem atende é o <strong className="font-semibold text-snow">LeadZero</strong>, nosso agente de IA — o mesmo
+                que a GCF instala no WhatsApp das empresas. Pode testar à vontade.
+              </span>
+            </p>
+          )}
 
           <ol className="mt-12 space-y-4 border-l border-silver/10 pl-6">
             {nextSteps.map((step, i) => (

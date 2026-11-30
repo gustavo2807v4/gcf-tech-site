@@ -27,17 +27,33 @@ export function Hero() {
         <div>
           <p className="inline-flex items-center gap-2.5 rounded-full border border-silver/12 bg-white/[0.03] py-1.5 pr-4 pl-1.5 text-xs font-medium text-silver backdrop-blur">
             <span className="rounded-full bg-electric/15 px-2.5 py-1 text-[0.7rem] font-semibold uppercase tracking-wider text-electric-soft">GCF Tech</span>
-            Ideias em soluções digitais
+            Para pequenos e médios negócios
           </p>
 
+          {/*
+            Título aplicado: foco no resultado (atender, organizar, vender).
+            Alternativas para testar (troque o conteúdo do <h1> e do parágrafo abaixo):
+
+            B — destaca o diferencial de vendas:
+              H1:  "Tecnologia feita por quem já esteve do lado da [venda.]"
+              Sub: "Antes de programar, eu vendia. Por isso cada site, sistema e automação da GCF Tech
+                    é pensado para o seu comércio ou serviço atender melhor e fechar mais negócios."
+
+            C — foco no dia a dia do dono:
+              H1:  "Menos tarefa manual. Mais tempo para [vender.]"
+              Sub: "Agentes de IA que respondem seus clientes, sistemas que organizam a operação e sites
+                    que trazem pedidos — feitos para pequenos e médios negócios por quem entende de venda."
+
+            ([palavra] = trecho em azul, com className "text-electric-gradient whitespace-nowrap")
+          */}
           <h1 id="hero-title" className="mt-7 text-[2.45rem] leading-[1.06] font-semibold sm:text-6xl lg:text-[3.6rem] xl:text-[3.9rem]">
-            <span className="text-metal">Transformamos ideias em </span>
-            <span className="text-electric-gradient whitespace-nowrap">soluções digitais</span>
-            <span className="text-metal"> que impulsionam negócios.</span>
+            <span className="text-metal">Seu negócio atendendo rápido, organizado e </span>
+            <span className="text-electric-gradient whitespace-nowrap">vendendo mais.</span>
           </h1>
 
           <p className="mt-7 max-w-xl text-lg leading-relaxed text-silver/85 sm:text-xl">
-            Desenvolvemos sites, sistemas inteligentes e automações personalizadas para empresas que querem evoluir com a tecnologia.
+            Sites, sistemas, agentes de IA e automações para comércios e prestadores de serviço — feitos por quem veio das vendas
+            diretas e sabe o que faz um cliente fechar negócio.
           </p>
 
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
@@ -47,7 +63,7 @@ export function Hero() {
             </ButtonLink>
             <ButtonLink href={specialist.href} external={specialist.external} variant="secondary" size="lg">
               {specialist.external && <WhatsAppIcon className="size-4 text-electric-soft" />}
-              Fale com um especialista
+              {specialist.external ? "Testar o atendimento com IA" : "Fale com um especialista"}
             </ButtonLink>
           </div>
 

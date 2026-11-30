@@ -5,6 +5,7 @@ import { About } from "@/components/sections/About";
 import { Solutions } from "@/components/sections/Solutions";
 import { Differentials } from "@/components/sections/Differentials";
 import { Projects } from "@/components/sections/Projects";
+import { SocialProof } from "@/components/sections/SocialProof";
 import { Process } from "@/components/sections/Process";
 import { Contact } from "@/components/sections/Contact";
 import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
@@ -36,6 +37,7 @@ export default function HomePage() {
         <Solutions />
         <Differentials />
         <Projects />
+        <SocialProof />
         <Process />
         <Contact />
       </main>
