@@ -1,5 +1,9 @@
 # GCF Tech — Site institucional
 
+Site da GCF Tech, minha agência de sites, sistemas, IA e automação: landing page com formulário de contato (Resend), SEO, imagem de compartilhamento gerada no servidor e deploy em VPS própria.
+
+🔗 **[Ver no ar: gcftech.cloud](https://gcftech.cloud)**
+
 Next.js 16 (App Router) · TypeScript · Tailwind CSS v4 · Lucide Icons
 
 ## Rodando
